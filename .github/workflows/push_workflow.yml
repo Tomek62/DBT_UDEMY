@@ -1,0 +1,53 @@
+name: dbt_on_push
+
+on:
+  push:
+    branches:
+      - "feature/*"   # déclenche sur toute branche feature/
+
+jobs:
+  dbt-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout du code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ Installation de Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      # 3️⃣ Installation de dbt (version Snowflake ici, adapte selon ton adapter)
+      - name: Install dbt
+        run: |
+          pip install --upgrade pip
+          pip install dbt-core dbt-snowflake
+
+      - name: Set up dbt profiles directory
+        run: |
+          mkdir -p ~/.dbt
+          cp first_project/profiles.yml ~/.dbt/profiles.yml
+          
+
+      # 4️⃣ Configuration des secrets Snowflake (stockés dans GitHub Secrets)
+      - name: Run dbt debug
+        working-directory: ./first_project
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+        run: |
+          dbt debug
+
+
+      # 7️⃣ (Optionnel) Génération de la documentation
+      # - name: Generate docs
+      #   working-directory: ./first_project
+      #   run: |
+      #     dbt docs generate
+      #     dbt docs serve --port 8080 --no-browser &
