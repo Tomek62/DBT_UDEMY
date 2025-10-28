@@ -2,15 +2,15 @@ airbnb:
   outputs:
     dev:
       type: snowflake
-      account: hhiosxn-go81732
-      user: dbt
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
 
-      role: TRANSFORM
-      private_key: "-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFNTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQCulHdJFqP48FD3gW\nePsbVQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEOf3iL8ylD9Re4+U\nPhHAHlIEggTQ5Hxsky0trreJzUammr/x96TSN8mnfnIFsSHfU4D0Ruc4/8+Z0qxi\nc+C70rThl9WxI3VOMfSeL4VcwwV0f2AmTbjgphOAYnGz67GEU77iM5HFobHqkY31\nco4dZIVMhzRRVqG8qMhlBzfeaNR6tF8GtWskHVtG4rfk6vbGYByieH7WnwTlxdF/\nax0ApqqEUfa0DbXgG5zbZ5bCxZU1nwbmDM7eIADL1MAurTq3XMRRMGet3zOoXxHP\niA1L92EGcsB7mAwQ9ULIbUzttPVZnoU0S/ey/tKlS3vGXBwWmYmQzqffJIf3G7b7\n8L4b67CDaK5fWLeZxwX+jdPxYePqp+MR18fiL+PSGmGvuCSjqINcWHwQeqLIKJPe\n9Z40wHyfZahR33O/xgLZ15330uTyxjpfWdqMIIFc/KI0LGx5KhVhfGVHSHR4E42e\n0BEbaCk8nuUAcQCAuWgTYh6I0YU39W2afy4YhATy+U+tprI4cDzsVGcp4x/LTqsz\nRD2SOkz8+S3+3w3KTCLGIlPiKEjTUmHduYvqM5MPuIc5cCrwRBQBaezI8ihjoSpd\nDCVBMG/POnUCC7pJNV8JZ4751CY0QXzg2V+A8Uj1b9e107yrSe4KTAjnPlc0xdE0\nf/DwstBKyq7TA4pKNtG2KCrNsbcrD6PGXbzzlFMYAjk2PT+CrMHKNoyFHiz377F4\nRxBF3v1VAuNrgNvBCxrPAM8aA06IasjEnCkMvgvKpJ2+4sihIIBNvVOAk7cSiphG\nrUdFNWY4nuRRRbQBqh7ce+WDgZIWvyID0pzkWH1imSSAAWeGtvaOrwAqSuIWnOuJ\nZ1yuoPW1+FArxUQZSuX/aPA74Xdyr95Za26KWiXIp7b8QcbRQGZeiVzWcK8stjsA\nmAVRrHmyuAM6zh1qVC9RXDo6zk4FamyVrlFntqIi0kbiUkd13Dv90JjGVAMCIl03\nQiNLywGe2prBccMHHzZj6A2wiS1C9OpdCvcR5+ETw+igEDqV5buDEbl2eex/9Wc+\nbVZCOL/pF9BN6FejKfb5uA0WGgwh2U92X5kLcMjOFikFFRVHGrvJ8Kg+yG+9n3lC\nNp1PyegreJRCUBsTaEYcz3mPBMPGaDxIRmI+SVnjviI/yvnw9cV/TuUqst+Xk9Yy\nBuaNiDMbns8PJmMeKQamq1oEYUt4E0o6J57qAhu7yY1b1mPCJIGhMAe/pvHWDO44\nKqS1OmTGlvs7OmDrnL5dwLpvzersRFYdoHHMD2+tw+tzGizlR+YdcQoTHpwTsVV0\n3c7UIVQgWTNdNyc/4frtCyRo+lub8Sosm5VFCEIEkfpE60tVb4dZG1ntyZFaIze1\n/65AWxnAqcPJRnTRFmDIRrLXfmWMeYDM3kWN2oI0FICOG4tN6QI/cWyiprTu9aPu\nsJ31sweSi5azFcsjDrHirU7w/6C2n2vjqmF/hgKDZ6fUHCYXDIWUqbjF2bLMG/ZU\njR4053rtk8xM5vp9IFAIwM1BGhgcJOFCX/ouAgKP8L97d5jAnlmrw+FccY/+Q4Hn\nA0dXUqfcqUNyNRXpsP6DYJxFP/p5znIceSQx+N7FO9zFLwuLNQoVxcGsW00zjfps\nxl34+YfXAJUQsCyb0K0hAdFgNLWCV8wpHK3a+OLRCs1HU6KF1tWxp30=\n-----END ENCRYPTED PRIVATE KEY-----\n"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      private_key: "{{ env_var('SNOWFLAKE_PRIVATE_KEY') }}"
       private_key_passphrase: q
 
       database: AIRBNB
       schema: DEV
       threads: 1
-      warehouse: COMPUTE_WH
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
   target: dev
