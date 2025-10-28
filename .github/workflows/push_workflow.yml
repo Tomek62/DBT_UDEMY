@@ -26,8 +26,15 @@ jobs:
           pip install --upgrade pip
           pip install dbt-core dbt-snowflake
 
+      - name: Set up dbt profiles directory
+        run: |
+          mkdir -p ~/.dbt
+          cp first_project/profiles.yml ~/.dbt/profiles.yml
+          
+
       # 4️⃣ Configuration des secrets Snowflake (stockés dans GitHub Secrets)
       - name: Set environment variables
+        working-directory: ./first_project
         run: echo "Environment variables set"
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
@@ -38,14 +45,17 @@ jobs:
 
       # 5️⃣ Debug du profile pour s'assurer que la connexion marche
       - name: dbt debug
+        working-directory: ./first_project
         run: dbt debug
 
       # 6️⃣ Build complet (run + tests)
       - name: dbt build
+        working-directory: ./first_project
         run: dbt build --target dev
 
       # 7️⃣ (Optionnel) Génération de la documentation
       - name: Generate docs
+        working-directory: ./first_project
         run: |
           dbt docs generate
           dbt docs serve --port 8080 --no-browser &
