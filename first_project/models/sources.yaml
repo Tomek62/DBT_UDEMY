@@ -3,9 +3,14 @@ version: 2.0
 sources:
   - name: airbnb
     schema: raw
+    freshness:
+      warn_after: {count: 6, period: hour}
+      error_after: {count: 12, period: hour}
+
     tables:
       - name: listings
         identifier: raw_listings
+        loaded_at_field: created_at
         columns:
           - name: room_type
             tests:
@@ -21,7 +26,8 @@ sources:
 
       - name: reviews
         identifier: raw_reviews
-        loaded_at_field: date
-        freshness:
-          warn_after: {count: 1, period: hour}
-          error_after: {count: 24, period: hour}
+        config:
+          loaded_at_field: date
+          freshness:
+            warn_after: {count: 1, period: hour}
+            error_after: {count: 10, period: hour}

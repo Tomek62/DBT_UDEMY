@@ -6,8 +6,13 @@ models:
     - name: listing_id
       description: "The unique identifier for each listing."
       data_tests:
-        - unique
-        - not_null
+        - unique:
+            config:
+              severity: error
+        - not_null:
+            config:
+              severity: error
+
     - name: host_id
       description: "The unique identifier for each host. Links to the dim_hosts_cleansed table."
       data_tests:
@@ -22,7 +27,7 @@ models:
             values: ['Entire home/apt', 'Private room', 'Shared room', 'Hotel room']
     - name: minimum_nights
       description: '{{doc("dim_listing_cleansed__minimum_nights")}}'
-      data_tests:
+      tests:
         - not_null
         - positive_value
     - name: price
@@ -43,7 +48,7 @@ models:
    columns:
     - name: host_id
       description: "The unique identifier for each host."
-      data_tests:
+      tests:
         - unique
         - not_null
     - name: host_name
@@ -61,7 +66,7 @@ models:
    - dbt_expectations.expect_table_row_count_to_equal_other_table:
           compare_model: source('airbnb', 'listings')
 
- - name: fct_reviews
+ - name: fact_reviews
    columns:
     - name: listing_id
       description: "The unique identifier for each listing. Links to the dim_listings_cleansed table."
